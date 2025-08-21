@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>AI Paved Road • v2.1</title>
+<style>
+:root{--brand:#004C97;--brand-700:#003a74;--brand-100:#e8f1fb;--bg:#fff;--fg:#0a0a0a;--border:#dbe3ee;--chip:#e8f1fb}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+.container{max-width:1200px;margin:0 auto;padding:16px}.top{position:sticky;top:0;z-index:10;background:var(--brand);color:#fff}
+.topbar{display:flex;gap:8px;align-items:center;padding:10px 16px}.logo{display:flex;align-items:center;gap:8px;font-weight:700}
+.logo .mark{width:22px;height:22px;display:inline-grid;place-items:center;border-radius:6px;background:#fff;color:var(--brand);font:14px ui-monospace,Menlo,monospace}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:960px){.grid{grid-template-columns:260px 1fr}}
+.sidebar{position:sticky;top:56px;height:calc(100dvh - 56px);overflow:auto}
+.search{display:flex;gap:8px;align-items:center;border:1px solid var(--border);padding:6px 8px;border-radius:10px;background:#fff}
+.search input{border:0;outline:0;background:transparent;color:var(--fg);width:100%}
+nav .item{padding:8px;border-radius:8px;cursor:pointer}nav .item:hover{background:var(--chip)}
+.card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.cardhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--brand-100)}
+.content{padding:18px}.btn{border:1px solid var(--border);background:#fff;padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--brand);font-weight:600}
+.btn:hover{background:var(--chip)}.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--border);color:var(--brand);font-weight:600}
+.content h1{font-size:26px;line-height:1.15}.content h2{font-size:20px;margin-top:18px}.content pre{padding:12px;border-radius:10px;background:#0f172a;color:#e5e7eb;overflow:auto}
+</style></head><body>
+<div class="top"><div class="topbar container"><div class="logo"><span class="mark">AI</span><span>AI Paved Road</span></div>
+<span class="badge">v2025.08 • v2.1 Starter Pack • Zero-Install</span></div></div>
+<div class="container"><div class="grid">
+<aside class="sidebar"><div class="search"><span>🔎</span><input id="q" placeholder="Search files & content..."/></div><nav id="nav"></nav></aside>
+<main><div class="card"><div class="cardhead"><div><span class="pill">DOC</span> <span id="path" style="color:#5a6472"></span></div>
+<div style="display:flex;gap:8px"><button id="copy" class="btn">Copy</button><button id="dl" class="btn">Download</button><button id="zip" class="btn">Zip Kit</button></div></div>
+<div id="content" class="content"></div></div><div id="foot" style="margin-top:8px;color:#5a6472"></div></main></div></div>
+<script type="module">
+import { marked } from 'https://esm.sh/marked@12'; import JSZip from 'https://esm.sh/jszip@3.10.1';
+const FILES={"README.md":"# AI Paved Road Starter Kit\n\nFull site baseline. Use Zip Kit to export.","01-decision-tree/which-tool.md":"Decision tree","02-templates/ai-use-case-charter.md":"Charter","03-governance/policy.md":"Governance","04-accelerators/README.md":"Accelerators","05-eval-harness/eval/cases.csv":"id,question,expected\n1,Example,foo\n","13-starter-pack/plsql/customer_discount.sql":"IF customer_age > 65 THEN\n  discount := 0.10;\nEND IF;\n"};
+const TREE=[{title:"Home",path:"README.md"},{title:"Decision Tree",path:"01-decision-tree/which-tool.md"},{title:"Templates",children:[{title:"Use-Case Charter",path:"02-templates/ai-use-case-charter.md"}]},{title:"Governance",path:"03-governance/policy.md"},{title:"Accelerators",path:"04-accelerators/README.md"},{title:"Eval Harness",children:[{title:"cases.csv",path:"05-eval-harness/eval/cases.csv"}]},{title:"Starter Pack",children:[{title:"PLSQL",path:"13-starter-pack/plsql/customer_discount.sql"}]}];
+const nav=document.getElementById('nav'), content=document.getElementById('content'), pathEl=document.getElementById('path');
+const setHash=(p)=>location.hash=encodeURIComponent(p); const getHash=()=>{const h=decodeURIComponent(location.hash.replace(/^#/,''));return FILES[h]?h:'README.md'};
+function render(md){content.innerHTML=marked.parse(md)}
+function renderPath(p){const md=FILES[p]??'(missing)'; pathEl.textContent=p; render(md);}
+function buildNav(nodes,el=nav){el.innerHTML=''; for(const n of nodes){if(n.children){$d=document.createElement('details');$d.open=true;$s=document.createElement('summary');$s.textContent=n.title;$s.className='item';$d.appendChild($s);$i=document.createElement('div');$i.style.marginLeft='6px';$i.style.borderLeft='1px solid var(--border)';$i.style.paddingLeft='6px';buildNav(n.children,$i);$d.appendChild($i);el.appendChild($d)}else{$div=document.createElement('div');$div.className='item';$div.textContent=n.title;$div.title=n.path;$div.onclick=()=>{setHash(n.path);renderPath(n.path)};el.appendChild($div)}}}
+buildNav(TREE); renderPath(getHash()); addEventListener('hashchange',()=>renderPath(getHash()));
+</script></body></html>
